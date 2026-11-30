@@ -60,6 +60,11 @@ class Controller extends Package
     {
         $this->registerAutoload();
 
+        // The bar is HTML-only. In CLI its query log and timeline stay in memory until the process exits.
+        if ($this->getApplication()->isRunThroughCommandLineInterface()) {
+            return;
+        }
+
         $permission = Key::getByHandle('show_debug_bar');
         if ($permission && $permission->validate()) {
             $app = $this->getApplication();
